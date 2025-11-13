@@ -1,11 +1,5 @@
 /*
  * Program 12: Yacc Calculator (Yacc without Lex)
- * 
- * This Yacc program implements a calculator that evaluates arithmetic expressions
- * containing addition (+) and multiplication (*) operations with parentheses.
- * The program includes its own yylex() function instead of using a separate Lex file.
- * Grammar: expr -> expr '+' term | term, term -> term '*' factor | factor, 
- *          factor -> '(' expr ')' | DIGIT
  */
 
 //Yacc without lex.y //

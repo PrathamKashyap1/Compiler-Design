@@ -1,10 +1,5 @@
 /*
  * Program 9: Recursive Descent Parser with Lookahead
- * 
- * This program implements a top-down recursive descent parser with lookahead for parsing
- * expressions. Grammar: S -> (L) | a, L -> S L', L' -> , S L' | ε
- * The parser uses a lookahead character to make parsing decisions and validates expressions
- * containing parentheses, commas, and the terminal symbol 'a'.
  */
 
 #include <stdio.h>

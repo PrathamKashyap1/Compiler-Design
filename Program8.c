@@ -1,22 +1,15 @@
-/*
- * Program 8: Recursive Descent Parser with Lookahead
- * 
- * This program implements a top-down recursive descent parser with lookahead for arithmetic expressions.
- * Grammar: E -> T E', E' -> + T E' | ε, T -> F T', T' -> * F T' | ε, F -> (E) | id
- * The parser uses a lookahead character to make parsing decisions and validates expressions
- * containing addition (+), multiplication (*), parentheses, and the terminal symbol 'id'.
- */
+
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
 #include <string.h>
 
-char input[100];  // input string
-int pos = 0;      // current position in input
-char lookahead;   // current symbol
+char input[100];
+int pos = 0;      
+char lookahead; 
 
-// Function prototypes
+
 void E();
 void Eprime();
 void T();
@@ -32,45 +25,44 @@ void match(char t) {
     }
 }
 
-// Grammar: E -> T E'
+
 void E() {
     T();
     Eprime();
 }
 
-// Grammar: E' -> + T E' | ε
+
 void Eprime() {
     if (lookahead == '+') {
         match('+');
         T();
         Eprime();
     }
-    // else epsilon → do nothing
+    
 }
 
-// Grammar: T -> F T'
 void T() {
     F();
     Tprime();
 }
 
-// Grammar: T' -> * F T' | ε
+
 void Tprime() {
     if (lookahead == '*') {
         match('*');
         F();
         Tprime();
     }
-    // else epsilon → do nothing
+    
 }
 
-// Grammar: F -> (E) | id
+
 void F() {
     if (lookahead == '(') {
         match('(');
         E();
         match(')');
-    } else if (lookahead == 'i') { // 'id' is represented as "id"
+    } else if (lookahead == 'i') {
         match('i');
         if (lookahead == 'd') {
             match('d');
@@ -88,7 +80,7 @@ int main() {
     printf("Enter an expression: ");
     scanf("%s", input);
 
-    lookahead = input[pos];  // initialize lookahead
+    lookahead = input[pos]; 
 
     E();
 

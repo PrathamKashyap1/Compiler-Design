@@ -1,9 +1,5 @@
 /*
  * Program 11: Lex Program to Count Words and Lines
- * 
- * This Lex program counts the number of words and lines in a given file or program.
- * Words are defined as sequences of non-whitespace characters.
- * Lines are counted based on newline characters encountered.
  */
 
 %{

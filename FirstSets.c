@@ -1,10 +1,5 @@
 /*
  * Program 10: Computing FIRST Sets for a Grammar
- * 
- * This program computes and displays the FIRST sets for each non-terminal in a given grammar.
- * Grammar: E -> TC, C -> +TC | ε, T -> FD, D -> *FD | ε, F -> (E) | id
- * The FIRST set of a non-terminal contains all terminal symbols that can begin strings
- * derived from that non-terminal.
  */
 
 #include <stdio.h>
